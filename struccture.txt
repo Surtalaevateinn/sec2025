@@ -1,0 +1,418 @@
+﻿zds@zds-virtual-machine:~/sec2025$ tree
+.
+├── clusters_deployment
+│   ├── 7pm
+│   │   ├── 00_server.sh
+│   │   ├── 01_deploy.sh
+│   │   ├── 02_system_ready.sh
+│   │   ├── 03_del.sh
+│   │   ├── afterbuild.yml
+│   │   └── script
+│   │       ├── del-server.py
+│   │       ├── server.py
+│   │       ├── vm-management.py
+│   │       └── vm-member.py
+│   ├── now
+│   │   ├── 01_deploy.sh
+│   │   ├── 02_system_ready.sh
+│   │   ├── 03_del.sh
+│   │   ├── afterbuild.yml
+│   │   └── script
+│   │       ├── del-server.py
+│   │       ├── server.py
+│   │       ├── vm-management.py
+│   │       └── vm-member.py
+│   ├── now-2
+│   │   ├── 01_deploy.sh
+│   │   ├── 02_system_ready.sh
+│   │   ├── 03_del.sh
+│   │   ├── afterbuild.yml
+│   │   └── script
+│   │       ├── del-server.py
+│   │       ├── server.py
+│   │       ├── vm-management.py
+│   │       └── vm-member.py
+│   ├── now-3
+│   │   ├── 01_deploy.sh
+│   │   ├── 02_system_ready.sh
+│   │   ├── 03_del.sh
+│   │   ├── afterbuild.yml
+│   │   └── script
+│   │       ├── del-server.py
+│   │       ├── server.py
+│   │       ├── vm-management.py
+│   │       └── vm-member.py
+│   └── now-small
+│       ├── 01_deploy.sh
+│       ├── 02_system_ready.sh
+│       ├── 03_del.sh
+│       ├── afterbuild.yml
+│       └── script
+│           ├── del-server.py
+│           ├── server.py
+│           ├── vm-management.py
+│           └── vm-member.py
+└── federation_framework
+    ├── scenario1
+    │   ├── karmada-pull
+    │   │   ├── 01_deploy.sh
+    │   │   ├── combineAll.sh
+    │   │   ├── ntp.sh
+    │   │   ├── scenario1
+    │   │   │   ├── 01_system_check.sh
+    │   │   │   ├── 02_run-delay.sh
+    │   │   │   ├── 02_run.sh
+    │   │   │   └── script
+    │   │   │       ├── 120.sh
+    │   │   │       ├── 180.sh
+    │   │   │       ├── 240.sh
+    │   │   │       ├── 2.sh
+    │   │   │       ├── 300.sh
+    │   │   │       ├── 60.sh
+    │   │   │       ├── checking_pod_del.sh
+    │   │   │       ├── checking_pod.sh
+    │   │   │       ├── checking_sa_del.sh
+    │   │   │       ├── checking_sa.sh
+    │   │   │       ├── checking_svc_del.sh
+    │   │   │       ├── checking_svc.sh
+    │   │   │       ├── copyprom.sh
+    │   │   │       ├── copy.sh
+    │   │   │       ├── deleteprometheus.sh
+    │   │   │       ├── delete.sh
+    │   │   │       ├── deployprometheus-member.sh
+    │   │   │       ├── deployprometheus.sh
+    │   │   │       ├── getdocker.sh
+    │   │   │       ├── getmetrics_controller_average10_karmada.py
+    │   │   │       ├── getmetrics_controller_average10.py
+    │   │   │       ├── getmetrics_cpuram_average10_member.py
+    │   │   │       ├── getmetrics_cpuram_average10.py
+    │   │   │       ├── getmetrics_cpuram_time_member.py
+    │   │   │       ├── getmetrics_cpuram_time.py
+    │   │   │       ├── getmetrics_latency_average10_karmada.py
+    │   │   │       ├── getmetrics_latency_average10.py
+    │   │   │       ├── google_demo.yaml
+    │   │   │       ├── init_reg.sh
+    │   │   │       ├── karmadaprom.sh
+    │   │   │       ├── propagationpolicy.yaml
+    │   │   │       ├── r120.sh
+    │   │   │       ├── r180.sh
+    │   │   │       ├── r240.sh
+    │   │   │       ├── r2.sh
+    │   │   │       ├── r300.sh
+    │   │   │       ├── r60.sh
+    │   │   │       ├── reset_delay.sh
+    │   │   │       ├── reset.sh
+    │   │   │       ├── reset_worker.sh
+    │   │   │       ├── run_stress.sh
+    │   │   │       ├── secret.yaml
+    │   │   │       ├── timedelay.sh
+    │   │   │       ├── timesave.sh
+    │   │   │       ├── values_worker.yaml
+    │   │   │       └── values.yaml
+    │   │   └── worker_node.sh
+    │   ├── karmada-push
+    │   │   ├── 01_deploy.sh
+    │   │   ├── combineAll.sh
+    │   │   ├── ntp.sh
+    │   │   ├── scenario1
+    │   │   │   ├── 01_system_check.sh
+    │   │   │   ├── 02_run-delay.sh
+    │   │   │   ├── 02_run.sh
+    │   │   │   └── script
+    │   │   │       ├── 120.sh
+    │   │   │       ├── 180.sh
+    │   │   │       ├── 240.sh
+    │   │   │       ├── 2.sh
+    │   │   │       ├── 300.sh
+    │   │   │       ├── 60.sh
+    │   │   │       ├── checking_pod_del.sh
+    │   │   │       ├── checking_pod.sh
+    │   │   │       ├── checking_sa_del.sh
+    │   │   │       ├── checking_sa.sh
+    │   │   │       ├── checking_svc_del.sh
+    │   │   │       ├── checking_svc.sh
+    │   │   │       ├── copyprom.sh
+    │   │   │       ├── copy.sh
+    │   │   │       ├── deleteprometheus.sh
+    │   │   │       ├── delete.sh
+    │   │   │       ├── deployprometheus-member.sh
+    │   │   │       ├── deployprometheus.sh
+    │   │   │       ├── getdocker.sh
+    │   │   │       ├── getmetrics_controller_average10_karmada.py
+    │   │   │       ├── getmetrics_controller_average10.py
+    │   │   │       ├── getmetrics_cpuram_average10_member.py
+    │   │   │       ├── getmetrics_cpuram_average10.py
+    │   │   │       ├── getmetrics_cpuram_time_member.py
+    │   │   │       ├── getmetrics_cpuram_time.py
+    │   │   │       ├── getmetrics_latency_average10_karmada.py
+    │   │   │       ├── getmetrics_latency_average10.py
+    │   │   │       ├── google_demo.yaml
+    │   │   │       ├── init_reg.sh
+    │   │   │       ├── karmadaprom.sh
+    │   │   │       ├── propagationpolicy.yaml
+    │   │   │       ├── r120.sh
+    │   │   │       ├── r180.sh
+    │   │   │       ├── r240.sh
+    │   │   │       ├── r2.sh
+    │   │   │       ├── r300.sh
+    │   │   │       ├── r60.sh
+    │   │   │       ├── reset_delay.sh
+    │   │   │       ├── reset.sh
+    │   │   │       ├── reset_worker.sh
+    │   │   │       ├── run_stress.sh
+    │   │   │       ├── secret.yaml
+    │   │   │       ├── timedelay.sh
+    │   │   │       ├── timesave.sh
+    │   │   │       ├── values_worker.yaml
+    │   │   │       └── values.yaml
+    │   │   └── worker_node.sh
+    │   ├── liqo
+    │   │   ├── 01_deploy.sh
+    │   │   ├── cilium-values.yaml
+    │   │   ├── combineAll.sh
+    │   │   ├── ntp.sh
+    │   │   ├── scenario1
+    │   │   │   ├── 01_system_check.sh
+    │   │   │   ├── 02_run-delay.sh
+    │   │   │   ├── 02_run.sh
+    │   │   │   └── script
+    │   │   │       ├── 120.sh
+    │   │   │       ├── 180.sh
+    │   │   │       ├── 240.sh
+    │   │   │       ├── 2.sh
+    │   │   │       ├── 300.sh
+    │   │   │       ├── 60.sh
+    │   │   │       ├── checking_pod_del.sh
+    │   │   │       ├── checking_pod.sh
+    │   │   │       ├── checking_sa_del.sh
+    │   │   │       ├── checking_sa.sh
+    │   │   │       ├── checking_svc_del.sh
+    │   │   │       ├── checking_svc.sh
+    │   │   │       ├── check_pod_list_watch_del.py
+    │   │   │       ├── check_pod_list_watch.py
+    │   │   │       ├── copyprom.sh
+    │   │   │       ├── copy.sh
+    │   │   │       ├── deleteprometheus.sh
+    │   │   │       ├── delete.sh
+    │   │   │       ├── deployprometheus-member.sh
+    │   │   │       ├── deployprometheus.sh
+    │   │   │       ├── getdocker.sh
+    │   │   │       ├── getmetrics_controller_average10_karmada.py
+    │   │   │       ├── getmetrics_controller_average10.py
+    │   │   │       ├── getmetrics_cpuram_average10_member.py
+    │   │   │       ├── getmetrics_cpuram_average10.py
+    │   │   │       ├── getmetrics_cpuram_time_member.py
+    │   │   │       ├── getmetrics_cpuram_time.py
+    │   │   │       ├── getmetrics_latency_average10_karmada.py
+    │   │   │       ├── getmetrics_latency_average10.py
+    │   │   │       ├── google_demo.yaml
+    │   │   │       ├── init_reg.sh
+    │   │   │       ├── karmadaprom.sh
+    │   │   │       ├── propagationpolicy.yaml
+    │   │   │       ├── r120.sh
+    │   │   │       ├── r180.sh
+    │   │   │       ├── r240.sh
+    │   │   │       ├── r2.sh
+    │   │   │       ├── r300.sh
+    │   │   │       ├── r60.sh
+    │   │   │       ├── reset_delay.sh
+    │   │   │       ├── reset.sh
+    │   │   │       ├── reset_worker.sh
+    │   │   │       ├── run_stress.sh
+    │   │   │       ├── secret.yaml
+    │   │   │       ├── timedelay.sh
+    │   │   │       ├── timesave.sh
+    │   │   │       ├── values_worker.yaml
+    │   │   │       └── values.yaml
+    │   │   └── worker_node.sh
+    │   └── ocm
+    │       ├── 01_deploy.sh
+    │       ├── combineAll.sh
+    │       ├── ntp.sh
+    │       ├── scenario1
+    │       │   ├── 01_system_check.sh
+    │       │   ├── 02_run-delay.sh
+    │       │   ├── 02_run.sh
+    │       │   └── script
+    │       │       ├── 120.sh
+    │       │       ├── 180.sh
+    │       │       ├── 240.sh
+    │       │       ├── 2.sh
+    │       │       ├── 300.sh
+    │       │       ├── 60.sh
+    │       │       ├── auto.sh
+    │       │       ├── checking_pod_del.sh
+    │       │       ├── checking_pod.sh
+    │       │       ├── checking_sa_del.sh
+    │       │       ├── checking_sa.sh
+    │       │       ├── checking_svc_del.sh
+    │       │       ├── checking_svc.sh
+    │       │       ├── copyprom.sh
+    │       │       ├── copy.sh
+    │       │       ├── deleteprometheus.sh
+    │       │       ├── delete.sh
+    │       │       ├── deployprometheus-member.sh
+    │       │       ├── deployprometheus.sh
+    │       │       ├── finish.sh
+    │       │       ├── getdocker.sh
+    │       │       ├── getmetrics_controller_average10.py
+    │       │       ├── getmetrics_cpuram_average10_member.py
+    │       │       ├── getmetrics_cpuram_average10.py
+    │       │       ├── getmetrics_cpuram_time_member.py
+    │       │       ├── getmetrics_cpuram_time.py
+    │       │       ├── getmetrics_latency_average10.py
+    │       │       ├── google_demo.yaml
+    │       │       ├── init_reg.sh
+    │       │       ├── r120.sh
+    │       │       ├── r180.sh
+    │       │       ├── r240.sh
+    │       │       ├── r2.sh
+    │       │       ├── r300.sh
+    │       │       ├── r60.sh
+    │       │       ├── reset_delay.sh
+    │       │       ├── reset.sh
+    │       │       ├── reset_worker.sh
+    │       │       ├── run_stress.sh
+    │       │       ├── timedelay.sh
+    │       │       ├── timesave.sh
+    │       │       ├── values_worker.yaml
+    │       │       └── values.yaml
+    │       └── worker_node.sh
+    ├── scenario2
+    │   ├── karmada-pull
+    │   │   ├── 00_deploy.sh
+    │   │   ├── combineAll.sh
+    │   │   ├── metrics_server.yaml
+    │   │   ├── patch.sh
+    │   │   ├── scenario2
+    │   │   │   ├── 00_system_check.sh
+    │   │   │   ├── 01_run.sh
+    │   │   │   ├── 02_run_stress_kpull.sh
+    │   │   │   ├── 03.getdocker.sh
+    │   │   │   ├── init_reg.sh
+    │   │   │   ├── reset.sh
+    │   │   │   ├── reset_worker.sh
+    │   │   │   └── script
+    │   │   │       └── tophub.sh
+    │   │   └── worker_node.sh
+    │   ├── karmada-push
+    │   │   ├── 00_deploy.sh
+    │   │   ├── combineAll.sh
+    │   │   ├── metrics_server.yaml
+    │   │   ├── patch.sh
+    │   │   ├── scenario2
+    │   │   │   ├── 00_system_check.sh
+    │   │   │   ├── 01_run.sh
+    │   │   │   ├── 02_run_stress_kpush.sh
+    │   │   │   ├── 03.getdocker.sh
+    │   │   │   ├── init_reg.sh
+    │   │   │   ├── reset.sh
+    │   │   │   └── script
+    │   │   │       └── tophub.sh
+    │   │   └── worker_node.sh
+    │   ├── kubefed
+    │   │   ├── 00_deploy.sh
+    │   │   ├── combineAll.sh
+    │   │   ├── metrics_server.yaml
+    │   │   ├── patch.sh
+    │   │   ├── scenario2
+    │   │   │   ├── 00_system_check.sh
+    │   │   │   ├── 01_run.sh
+    │   │   │   ├── 02_run_stress_ocm.sh
+    │   │   │   ├── 03.getdocker.sh
+    │   │   │   ├── auto.sh
+    │   │   │   ├── finish.sh
+    │   │   │   ├── init_reg.sh
+    │   │   │   ├── reset.sh
+    │   │   │   ├── reset_worker.sh
+    │   │   │   └── script
+    │   │   │       └── tophub.sh
+    │   │   └── worker_node.sh
+    │   └── ocm
+    │       ├── 00_deploy.sh
+    │       ├── combineAll.sh
+    │       ├── metrics_server.yaml
+    │       ├── patch.sh
+    │       ├── scenario2
+    │       │   ├── 00_system_check.sh
+    │       │   ├── 01_run.sh
+    │       │   ├── 02_run_stress_ocm.sh
+    │       │   ├── 03.getdocker.sh
+    │       │   ├── auto.sh
+    │       │   ├── finish.sh
+    │       │   ├── init_reg.sh
+    │       │   ├── reset.sh
+    │       │   ├── reset_worker.sh
+    │       │   └── script
+    │       │       └── tophub.sh
+    │       └── worker_node.sh
+    └── scenario3
+        ├── karmada-pull
+        │   ├── 00_deploy.sh
+        │   ├── combineAll.sh
+        │   ├── metrics_server.yaml
+        │   ├── patch.sh
+        │   ├── scenario2
+        │   │   ├── 00_system_check.sh
+        │   │   ├── 01_run.sh
+        │   │   ├── 02_run_stress_kpull.sh
+        │   │   ├── 03.getdocker.sh
+        │   │   ├── init_reg.sh
+        │   │   ├── reset.sh
+        │   │   ├── reset_worker.sh
+        │   │   └── script
+        │   │       └── tophub.sh
+        │   └── worker_node.sh
+        ├── karmada-push
+        │   ├── 00_deploy.sh
+        │   ├── combineAll.sh
+        │   ├── metrics_server.yaml
+        │   ├── patch.sh
+        │   ├── scenario2
+        │   │   ├── 00_system_check.sh
+        │   │   ├── 01_run.sh
+        │   │   ├── 02_run_stress_kpush.sh
+        │   │   ├── 03.getdocker.sh
+        │   │   ├── init_reg.sh
+        │   │   ├── reset.sh
+        │   │   └── script
+        │   │       └── tophub.sh
+        │   └── worker_node.sh
+        ├── kubefed
+        │   ├── 00_deploy.sh
+        │   ├── combineAll.sh
+        │   ├── metrics_server.yaml
+        │   ├── patch.sh
+        │   ├── scenario2
+        │   │   ├── 00_system_check.sh
+        │   │   ├── 01_run.sh
+        │   │   ├── 02_run_stress_ocm.sh
+        │   │   ├── 03.getdocker.sh
+        │   │   ├── auto.sh
+        │   │   ├── finish.sh
+        │   │   ├── init_reg.sh
+        │   │   ├── reset.sh
+        │   │   ├── reset_worker.sh
+        │   │   └── script
+        │   │       └── tophub.sh
+        │   └── worker_node.sh
+        └── ocm
+            ├── 00_deploy.sh
+            ├── combineAll.sh
+            ├── metrics_server.yaml
+            ├── patch.sh
+            ├── scenario2
+            │   ├── 00_system_check.sh
+            │   ├── 01_run.sh
+            │   ├── 02_run_stress_ocm.sh
+            │   ├── 03.getdocker.sh
+            │   ├── auto.sh
+            │   ├── finish.sh
+            │   ├── init_reg.sh
+            │   ├── reset.sh
+            │   ├── reset_worker.sh
+            │   └── script
+            │       └── tophub.sh
+            └── worker_node.sh
+
+51 directories, 363 files
